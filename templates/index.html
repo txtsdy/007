@@ -1,0 +1,239 @@
+<!--首页-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西餐美食 - 精致生活从美食开始</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header">
+        <div class="wrap">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://via.placeholder.com/150x50/8B4513/FFFFFF?text=西餐美食" alt="西餐美食">
+                </a>
+            </div>
+            <div class="h_right">
+                <h4>客服热线 24/7: <span>400-123-4567</span></h4>
+                <!-- 导航菜单 -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li class="active"><a href="index.html">首页</a></li>
+                        <li>
+                            <a href="pages/about.html">关于我们 <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown">
+                                <li><a href="pages/about.html">品牌故事</a></li>
+                                <li><a href="pages/about.html">厨师团队</a></li>
+                                <li><a href="pages/about.html">餐厅环境</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="pages/menu.html">精选菜单 <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown">
+                                <li><a href="pages/menu.html">前菜系列</a></li>
+                                <li><a href="pages/menu.html">主菜推荐</a></li>
+                                <li><a href="pages/menu.html">甜点饮品</a></li>
+                                <li><a href="pages/menu.html">套餐组合</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="pages/service.html">特色服务 <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown">
+                                <li><a href="pages/service.html">私人定制</a></li>
+                                <li><a href="pages/service.html">宴会承办</a></li>
+                                <li><a href="pages/service.html">外卖配送</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="pages/portfolio.html">美食图集</a>
+                        </li>
+                        <li>
+                            <a href="pages/blog.html">美食资讯</a>
+                        </li>
+                        <li>
+                            <a href="pages/contact.html">联系我们</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </header>
+
+    <!-- 轮播图区域 -->
+    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- 轮播项 1 -->
+            <div class="carousel-item active">
+                <img src="{{ url_for('static', filename='tp/2a8ff2dc-e9ef-426d-b1e8-a0fe7470a1a2.jpg') }}" class="d-block w-100" alt="精致西餐">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>品味精致西餐</h2>
+                    <p>精选食材，匠心制作，带给您最正宗的西式美食体验</p>
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">查看菜单</a>
+                </div>
+            </div>
+            <!-- 轮播项 2 -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='tp/6b3cd5f7-f8d7-4c54-babe-5a0b74450e4a.jpg') }}" class="d-block w-100" alt="浪漫用餐">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>浪漫用餐环境</h2>
+                    <p>优雅舒适的环境，让您在享用美食的同时感受浪漫氛围</p>
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">了解我们</a>
+                </div>
+            </div>
+            <!-- 轮播项 3 -->
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='tp/2a8ff2dc-e9ef-426d-b1e8-a0fe7470a1a2.jpg') }}" class="d-block w-100" alt="专业服务">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>专业服务团队</h2>
+                    <p>经验丰富的厨师团队和服务人员，为您提供最贴心的服务</p>
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">立即预订</a>
+                </div>
+            </div>
+        </div>
+        <!-- 控制按钮 -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- 特色服务区域 -->
+    <section class="features">
+        <div class="wrap">
+            <h2 class="section-title">我们的特色</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>正宗西餐</h3>
+                    <p>采用传统西式烹饪技法，精选优质食材，呈现最地道的西式美味</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    <h3>精选酒品</h3>
+                    <p>专业侍酒师为您推荐完美搭配的红酒，提升用餐体验</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h3>贴心服务</h3>
+                    <p>训练有素的服务团队，为您提供周到细致的专业服务</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>私人定制</h3>
+                    <p>根据您的特殊需求，提供个性化的菜单定制和宴会服务</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选菜品展示 -->
+    <section class="featured-dishes">
+        <div class="wrap">
+            <h2 class="section-title">精选菜品</h2>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop" alt="牛排">
+                    <div class="dish-info">
+                        <h3>顶级西冷牛排</h3>
+                        <p>精选澳洲M5和牛，完美的大理石油花分布</p>
+                        <span class="price">¥288</span>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=300&h=200&fit=crop" alt="意面">
+                    <div class="dish-info">
+                        <h3>松露奶油意面</h3>
+                        <p>进口黑松露搭配新鲜奶油，口感丰富层次分明</p>
+                        <span class="price">¥128</span>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=300&h=200&fit=crop" alt="沙拉">
+                    <div class="dish-info">
+                        <h3>凯撒沙拉</h3>
+                        <p>新鲜罗马生菜配帕玛森芝士，经典意式风味</p>
+                        <span class="price">¥68</span>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300&h=200&fit=crop" alt="甜点">
+                    <div class="dish-info">
+                        <h3>提拉米苏</h3>
+                        <p>传统意式甜点，咖啡与马斯卡彭的完美结合</p>
+                        <span class="price">¥58</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们预览 -->
+    <section class="about-preview">
+        <div class="wrap">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>关于我们</h2>
+                    <p>我们是一家专注于正宗西式料理的精品餐厅，致力于为顾客提供最地道的西式美食体验。我们的厨师团队均来自国际知名烹饪学院，拥有丰富的西餐制作经验。</p>
+                    <p>从精选食材到精致摆盘，从传统技法到创新理念，我们用心打造每一道菜品，只为给您带来难忘的用餐体验。</p>
+                    <a href="pages/about.html" class="btn">了解更多</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&h=300&fit=crop" alt="餐厅环境">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 哈尔滨剑桥学院</p>
+                    <p><i class="fas fa-envelope"></i> hbyscyyxgs@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>营业时间</h3>
+                    <p>7x24小时营业</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="pages/menu.html">菜单</a></li>
+                        <li><a href="pages/reservation.html">在线预订</a></li>
+                        <li><a href="pages/blog.html">最新资讯</a></li>
+                        <li><a href="pages/contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 西餐美食. 保留所有权利. | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
