@@ -4,46 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>美食博客 - 西餐美食</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Finding - 博客</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- 头部导航 -->
+    <!-- 头部区域 -->
     <header class="header">
         <div class="wrap">
-            <div class="logo">
-                <a href="index.html"><img src="https://via.placeholder.com/150x50/8B4513/FFFFFF?text=西餐美食" alt="西餐美食"></a>
-            </div>
-            <div class="h_right">
-                <h4>客服热线 24/7: <span>+86 400-123-4567</span></h4>
-                <nav class="main-nav">
+            <!-- 导航菜单 -->
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="/static/tp/Logo.png" alt="Finding">
+                        </a>
+                    </div>
                     <ul class="nav-menu">
                         <li><a href="index.html">首页</a></li>
-                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="adout.html">关于我们</a></li>
                         <li>
-                            <a href="menu.html">菜单</a>
+                            <a href="#" onclick="alert('特色服务页面正在开发中...')">特色服务 <i class="fas fa-chevron-down"></i></a>
                             <ul class="dropdown">
-                                <li><a href="menu.html#appetizers">开胃菜</a></li>
-                                <li><a href="menu.html#main-courses">主菜</a></li>
-                                <li><a href="menu.html#desserts">甜点</a></li>
-                                <li><a href="menu.html#drinks">饮品</a></li>
+                                <li><a href="#" onclick="alert('产品定制页面正在开发中...')">产品定制</a></li>
+                                <li><a href="#" onclick="alert('宴会承办页面正在开发中...')">宴会承办</a></li>
+                                <li><a href="#" onclick="alert('物流配送页面正在开发中...')">物流配送</a></li>
                             </ul>
                         </li>
-                        <li><a href="services.html">服务</a></li>
-                        <li class="active"><a href="blog.html">博客</a></li>
-                        <li><a href="contact.html">联系我们</a></li>
+                        <li>
+                            <a href="chanp.html">产品图集</a>
+                        </li>
+                        <li class="active">
+                            <a href="blog.html">行业资讯</a>
+                        </li>
+                        <li>
+                            <a href="contact.html">联系我们</a>
+                        </li>
                     </ul>
-                </nav>
-            </div>
-            <div class="clear"></div>
+                    <div class="nav-right">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="contact-info">
+                            <span class="email"><i class="fas fa-envelope"></i> hbyscyyxgs@qq.com</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
         </div>
     </header>
 
     <!-- 页面标题 -->
     <section class="page-title">
         <div class="wrap">
-            <h1>美食博客</h1>
+            <h1>产品博客</h1>
             <p>探索美食文化，分享烹饪心得</p>
         </div>
     </section>
@@ -164,8 +179,8 @@
     <section class="subscribe-section">
         <div class="wrap">
             <div class="subscribe-content">
-                <h2>订阅我们的美食资讯</h2>
-                <p>获取最新的食谱、烹饪技巧和餐厅优惠信息</p>
+                <h2>订阅我们的产品资讯</h2>
+                <p>获取最新的产品和优惠信息</p>
                 <form class="subscribe-form">
                     <input type="email" placeholder="输入您的邮箱地址" required>
                     <button type="submit">订阅</button>
@@ -180,7 +195,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>关于我们</h3>
-                    <p>西餐美食餐厅致力于为您提供最正宗的西式料理体验。</p>
+                    <p>【Finding】从”优质生活触手可及“的初心出发，成为专注于自行车、宠物用品行业的电商独立站。</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-weixin"></i></a>
                         <a href="#"><i class="fab fa-weibo"></i></a>
@@ -189,18 +204,16 @@
                 </div>
                 <div class="footer-section">
                     <h3>营业时间</h3>
-                    <p>周一至周五: 11:00 - 22:00</p>
-                    <p>周六至周日: 10:00 - 23:00</p>
+                    <p>7x24小时营业</p>
                 </div>
                 <div class="footer-section">
                     <h3>联系我们</h3>
-                    <p>电话: 400-123-4567</p>
-                    <p>邮箱: info@westernfood.com</p>
-                    <p>地址: 北京市朝阳区建国路88号</p>
+                    <p>邮箱: hbyscyyxgs@qq.com</p>
+                    <p>地址: 哈尔滨剑桥学院</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2024 西餐美食餐厅. 保留所有权利.</p>
+                <p>© 2025 Finding. 保留所有权利.</p>
             </div>
         </div>
     </footer>

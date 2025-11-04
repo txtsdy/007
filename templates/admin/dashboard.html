@@ -1,0 +1,581 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">仪表板</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary active" onclick="filterData('today')">今日</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filterData('week')">本周</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filterData('month')">本月</button>
+        </div>
+    </div>
+</div>
+
+<!-- 统计卡片 -->
+<div class="row g-3">
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-primary text-uppercase">今日访问量</div>
+                    <i class="fas fa-eye fa-lg text-primary" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.today_visits }}</div>
+                <small class="text-muted mt-auto">较昨日 <span class="text-success">+12%</span></small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-success text-uppercase">今日独立访客</div>
+                    <i class="fas fa-users fa-lg text-success" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.today_unique_visitors }}</div>
+                <small class="text-muted mt-auto">较昨日 <span class="text-success">+8%</span></small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-warning text-uppercase">总访问量</div>
+                    <i class="fas fa-chart-line fa-lg text-warning" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.total_visits }}</div>
+                <small class="text-muted mt-auto">累计数据</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-danger text-uppercase">总独立访客</div>
+                    <i class="fas fa-user-plus fa-lg text-danger" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.total_unique_visitors }}</div>
+                <small class="text-muted mt-auto">累计数据</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-info text-uppercase">博客数量</div>
+                    <i class="fas fa-newspaper fa-lg text-info" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.blog_count }}</div>
+                <small class="text-muted mt-auto">累计数据</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-secondary text-uppercase">产品数量</div>
+                    <i class="fas fa-box fa-lg text-secondary" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.product_count }}</div>
+                <small class="text-muted mt-auto">在线 {{ stats.active_product_count }} 个</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 互动统计 -->
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-dark text-uppercase">留言数量</div>
+                    <i class="fas fa-envelope fa-lg text-dark" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.message_count }}</div>
+                <small class="text-muted mt-auto">未读 {{ stats.unread_message_count }} 条</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xxl-3 col-xl-4 col-md-6 mb-4">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="text-xs fw-bold text-success text-uppercase">用户数量</div>
+                    <i class="fas fa-user fa-lg text-success" aria-hidden="true"></i>
+                </div>
+                <div class="h4 fw-bold text-gray-800">{{ stats.user_count }}</div>
+                <small class="text-muted mt-auto">活跃用户</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <!-- 访问趋势图表 -->
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">最近7天访问趋势</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="visitsChart" style="height: 250px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 访客来源分布 -->
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">访客来源分布</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="sourcesChart" style="height: 250px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- 最近访问统计表格 -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">最近7天访问统计</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>访问量</th>
+                                <th>独立访客</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in stats.recent_stats %}
+                            <tr>
+                                <td>{{ stat.date.strftime('%Y-%m-%d') }}</td>
+                                <td>{{ stat.total_visits }}</td>
+                                <td>{{ stat.unique_visitors }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center">暂无数据</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 热门页面 -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">热门页面</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for page in stats.popular_pages %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="text-truncate" style="max-width: 200px;">{{ page.page_visited }}</span>
+                        <span class="badge bg-primary rounded-pill">{{ page.visit_count }}</span>
+                    </div>
+                    {% else %}
+                    <div class="list-group-item text-center">暂无数据</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+/**
+ * 仪表盘数据管理
+ * 优化版本：增强性能、错误处理和用户体验
+ */
+
+class DashboardManager {
+    constructor() {
+        this.currentPeriod = 'today';
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadCharts();
+        this.updateStats();
+    }
+
+    bindEvents() {
+        // 时间筛选按钮事件
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.addEventListener('click', (e) => this.filterData(e.target.dataset.period));
+        });
+
+        // 窗口大小变化时重绘图表
+        window.addEventListener('resize', () => this.resizeCharts());
+    }
+
+    filterData(period) {
+        if (!period) return;
+        
+        this.currentPeriod = period;
+        
+        // 更新按钮状态
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            const isActive = btn.dataset.period === period;
+            btn.classList.toggle('active', isActive);
+            btn.classList.toggle('btn-outline-secondary', !isActive);
+        });
+
+        // 加载数据
+        this.loadPeriodData(period);
+    }
+
+    async loadPeriodData(period) {
+        try {
+            const response = await fetch(`/admin/dashboard/data?period=${period}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            
+            const data = await response.json();
+            this.updateCharts(data);
+            this.updateStats(data);
+        } catch (error) {
+            console.error('加载数据失败:', error);
+            this.showError('数据加载失败，请刷新页面重试');
+        }
+    }
+
+    loadCharts() {
+        // 初始化图表（简化示例）
+        console.log('初始化图表...');
+    }
+
+    updateCharts(data) {
+        // 更新图表数据
+        console.log('更新图表数据:', data);
+    }
+
+    updateStats(data) {
+        // 更新统计数据
+        console.log('更新统计数据:', data);
+    }
+
+    resizeCharts() {
+        // 响应式调整图表大小
+        console.log('调整图表大小...');
+    }
+
+    showError(message) {
+        // 显示错误提示
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-danger alert-dismissible fade show';
+        alert.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.querySelector('.container-fluid').prepend(alert);
+    }
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化图表等组件
+    console.log('仪表板初始化完成');
+});
+</script>
+{% endblock %}
+
+<div class="row">
+    <!-- 访客地域分布 -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">访客地域分布</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>国家/地区</th>
+                                <th>省份/州</th>
+                                <th>访客数量</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{ dist.country }}</td>
+                                <td>{{ dist.region }}</td>
+                                <td>{{ dist.visitor_count }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-center">暂无数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+/**
+ * 仪表盘数据管理
+ * 优化版本：增强性能、错误处理和用户体验
+ */
+
+class DashboardManager {
+    constructor() {
+        this.currentPeriod = 'today';
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadCharts();
+        this.updateStats();
+    }
+
+    bindEvents() {
+        // 时间筛选按钮事件
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.addEventListener('click', (e) => this.filterData(e.target.dataset.period));
+        });
+
+        // 窗口大小变化时重绘图表
+        window.addEventListener('resize', () => this.resizeCharts());
+    }
+
+    filterData(period) {
+        if (!period) return;
+        
+        this.currentPeriod = period;
+        
+        // 更新按钮状态
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            const isActive = btn.dataset.period === period;
+            btn.classList.toggle('active', isActive);
+            btn.classList.toggle('btn-outline-secondary', !isActive);
+        });
+
+        // 加载数据
+        this.loadPeriodData(period);
+    }
+
+    async loadPeriodData(period) {
+        try {
+            const response = await fetch(`/admin/dashboard/data?period=${period}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            
+            const data = await response.json();
+            this.updateCharts(data);
+            this.updateStats(data);
+        } catch (error) {
+            console.error('加载数据失败:', error);
+            this.showError('数据加载失败，请刷新页面重试');
+        }
+    }
+
+    loadCharts() {
+        // 初始化图表（简化示例）
+        console.log('初始化图表...');
+    }
+
+    updateCharts(data) {
+        // 更新图表数据
+        console.log('更新图表数据:', data);
+    }
+
+    updateStats(data) {
+        // 更新统计数据
+        console.log('更新统计数据:', data);
+    }
+
+    resizeCharts() {
+        // 响应式调整图表大小
+        console.log('调整图表大小...');
+    }
+
+    showError(message) {
+        // 显示错误提示
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-danger alert-dismissible fade show';
+        alert.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.querySelector('.container-fluid').prepend(alert);
+    }
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化图表等组件
+    console.log('仪表板初始化完成');
+});
+</script>
+{% endblock %}
+
+<div class="row mt-4">
+    <!-- 快速操作 -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">快速操作</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('new_blog') }}" class="btn btn-primary btn-block">
+                            <i class="fas fa-plus me-2"></i>新建博客
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('new_product') }}" class="btn btn-success btn-block">
+                            <i class="fas fa-plus me-2"></i>添加产品
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin_messages') }}" class="btn btn-warning btn-block">
+                            <i class="fas fa-envelope me-2"></i>留言管理
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin_blogs') }}" class="btn btn-info btn-block">
+                            <i class="fas fa-list me-2"></i>博客列表
+                        </a>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('admin_products') }}" class="btn btn-secondary btn-block">
+                            <i class="fas fa-list me-2"></i>产品列表
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('home') }}" target="_blank" class="btn btn-dark btn-block">
+                            <i class="fas fa-external-link-alt me-2"></i>访问网站
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+/**
+ * 仪表盘数据管理
+ * 优化版本：增强性能、错误处理和用户体验
+ */
+
+class DashboardManager {
+    constructor() {
+        this.currentPeriod = 'today';
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadCharts();
+        this.updateStats();
+    }
+
+    bindEvents() {
+        // 时间筛选按钮事件
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            btn.addEventListener('click', (e) => this.filterData(e.target.dataset.period));
+        });
+
+        // 窗口大小变化时重绘图表
+        window.addEventListener('resize', () => this.resizeCharts());
+    }
+
+    filterData(period) {
+        if (!period) return;
+        
+        this.currentPeriod = period;
+        
+        // 更新按钮状态
+        document.querySelectorAll('.btn-group .btn').forEach(btn => {
+            const isActive = btn.dataset.period === period;
+            btn.classList.toggle('active', isActive);
+            btn.classList.toggle('btn-outline-secondary', !isActive);
+        });
+
+        // 加载数据
+        this.loadPeriodData(period);
+    }
+
+    async loadPeriodData(period) {
+        try {
+            const response = await fetch(`/admin/dashboard/data?period=${period}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            
+            const data = await response.json();
+            this.updateCharts(data);
+            this.updateStats(data);
+        } catch (error) {
+            console.error('加载数据失败:', error);
+            this.showError('数据加载失败，请刷新页面重试');
+        }
+    }
+
+    loadCharts() {
+        // 初始化图表（简化示例）
+        console.log('初始化图表...');
+    }
+
+    updateCharts(data) {
+        // 更新图表数据
+        console.log('更新图表数据:', data);
+    }
+
+    updateStats(data) {
+        // 更新统计数据
+        console.log('更新统计数据:', data);
+    }
+
+    resizeCharts() {
+        // 响应式调整图表大小
+        console.log('调整图表大小...');
+    }
+
+    showError(message) {
+        // 显示错误提示
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-danger alert-dismissible fade show';
+        alert.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.querySelector('.container-fluid').prepend(alert);
+    }
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化图表等组件
+    console.log('仪表板初始化完成');
+});
+</script>
+{% endblock %}

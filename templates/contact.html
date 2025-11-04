@@ -4,39 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>联系我们 - 西餐美食</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>联系我们 - 中国产品</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- 头部导航 -->
+    <!-- 头部区域 -->
     <header class="header">
         <div class="wrap">
-            <div class="logo">
-                <a href="index.html"><img src="https://via.placeholder.com/150x50/8B4513/FFFFFF?text=西餐美食" alt="西餐美食"></a>
-            </div>
-            <div class="h_right">
-                <h4>客服热线 24/7: <span>+86 400-123-4567</span></h4>
-                <nav class="main-nav">
+            <!-- 导航菜单 -->
+            <nav class="main-nav">
+                <div class="nav-container">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="/static/tp/Logo.png" alt="Finding">
+                        </a>
+                    </div>
                     <ul class="nav-menu">
                         <li><a href="index.html">首页</a></li>
-                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="adout.html">关于我们</a></li>
                         <li>
-                            <a href="menu.html">菜单</a>
+                            <a href="#" onclick="alert('特色服务页面正在开发中...')">特色服务 <i class="fas fa-chevron-down"></i></a>
                             <ul class="dropdown">
-                                <li><a href="menu.html#appetizers">开胃菜</a></li>
-                                <li><a href="menu.html#main-courses">主菜</a></li>
-                                <li><a href="menu.html#desserts">甜点</a></li>
-                                <li><a href="menu.html#drinks">饮品</a></li>
+                                <li><a href="#" onclick="alert('产品定制页面正在开发中...')">产品定制</a></li>
+                                <li><a href="#" onclick="alert('宴会承办页面正在开发中...')">宴会承办</a></li>
+                                <li><a href="#" onclick="alert('物流配送页面正在开发中...')">物流配送</a></li>
                             </ul>
                         </li>
-                        <li><a href="services.html">服务</a></li>
-                        <li><a href="blog.html">博客</a></li>
-                        <li class="active"><a href="contact.html">联系我们</a></li>
+                        <li>
+                            <a href="chanp.html">产品图集</a>
+                        </li>
+                        <li>
+                            <a href="blog.html">行业资讯</a>
+                        </li>
+                        <li class="active">
+                            <a href="contact.html">联系我们</a>
+                        </li>
                     </ul>
-                </nav>
-            </div>
-            <div class="clear"></div>
+                    <div class="nav-right">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="contact-info">
+                            <span class="email"><i class="fas fa-envelope"></i> hbyscyyxgs@qq.com</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
         </div>
     </header>
 
@@ -55,22 +70,17 @@
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <h3>地址</h3>
-                    <p>哈尔滨剑桥学院<br>工商管理学院</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <h3>电话</h3>
-                    <p>客服热线: 400-123-4567<br>预订电话: 010-8765-4321</p>
+                    <p>哈尔滨剑桥学院</p>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-envelope"></i>
                     <h3>邮箱</h3>
-                    <p>hbyscyyxgs@qq.com<br>reservation@westernfood.com</p>
+                    <p>hbyscyyxgs@qq.com</p>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-clock"></i>
                     <h3>营业时间</h3>
-                    <p>周一至周五: 11:00 - 22:00<br>周六至周日: 10:00 - 23:00</p>
+                    <p>7x24小时营业</p>
                 </div>
             </div>
 
@@ -93,9 +103,10 @@
                         <label for="subject">主题</label>
                         <select id="subject" name="subject">
                             <option value="">请选择主题</option>
-                            <option value="reservation">预订座位</option>
+                            <option value="product">产品咨询</option>
+                            <option value="service">服务咨询</option>
+                            <option value="after-sales">售后服务</option>
                             <option value="feedback">意见反馈</option>
-                            <option value="catering">宴会服务</option>
                             <option value="other">其他咨询</option>
                         </select>
                     </div>
@@ -106,20 +117,6 @@
                     <button type="submit" class="submit-btn">发送留言</button>
                 </form>
             </div>
-
-            <div class="map-section">
-                <h2>位置地图</h2>
-                <div class="map-container">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878459418!3d40.74076294379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1637309850935!5m2!1sen!2sus" 
-                        width="100%" 
-                        height="400" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy">
-                    </iframe>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -129,7 +126,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>关于我们</h3>
-                    <p>西餐美食餐厅致力于为您提供最正宗的西式料理体验。</p>
+                    <p>Finding致力于为您提供最优质的骑行装备和贴心服务。</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-weixin"></i></a>
                         <a href="#"><i class="fab fa-weibo"></i></a>
@@ -147,12 +144,12 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2024 西餐美食餐厅. 保留所有权利.</p>
+                <p>© 2025 Finding. 保留所有权利.</p>
             </div>
         </div>
     </footer>
 
     <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="/static/css/script.js"></script>
 </body>
 </html>

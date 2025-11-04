@@ -1,0 +1,203 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">{{ title }}</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>返回列表
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">产品信息</h6>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">  
+                    <div class="mb-3">
+                            <div class="text-danger small mt-1">
+                            </div>
+                    </div>                   
+                    <div class="mb-3">
+                        <div class="form-text">详细描述产品的特点、规格、用途等信息</div>
+                    </div>                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                                <div class="text-danger small mt-1">
+                                </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-text">原价（可选，用于显示折扣）</div>
+                        </div>
+                    </div>                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6">
+                                <div class="text-danger small mt-1">
+                                </div>
+                        </div>
+                    </div>                    
+                    <div class="mb-3">
+                        <div class="form-text">支持格式：PNG, JPG, JPEG, GIF, WebP，可多选，最大16MB</div>
+                        <div id="imagePreview" class="mt-2"></div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>保存产品
+                        </button>
+                        <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- 产品图片预览 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">图片预览</h6>
+            </div>
+            <div class="card-body">
+                <div id="previewArea" class="text-center">
+                    <i class="fas fa-image fa-3x text-muted mb-2"></i>
+                    <p class="text-muted small">选择图片后将显示预览</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 产品状态 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">产品状态</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">创建时间</label>
+                    <input type="text" class="form-control" value="{{ now.strftime('%Y-%m-%d %H:%M') }}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">最后更新</label>
+                    <input type="text" class="form-control" value="{{ now.strftime('%Y-%m-%d %H:%M') }}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">浏览量</label>
+                    <input type="text" class="form-control" value="0" readonly>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 操作指南 -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">操作指南</h6>
+            </div>
+            <div class="card-body">
+                <h6>图片要求</h6>
+                <ul class="small">
+                    <li>建议尺寸：800x600像素</li>
+                    <li>支持格式：PNG, JPG, JPEG, GIF, WebP</li>
+                    <li>文件大小：不超过2MB</li>
+                    <li>第一张图片将作为主图显示</li>
+                </ul>
+                
+                <h6>定价策略</h6>
+                <ul class="small">
+                    <li>设置合理的价格区间</li>
+                    <li>原价用于显示折扣信息</li>
+                    <li>定期检查价格竞争力</li>
+                </ul>
+                
+                <h6>库存管理</h6>
+                <ul class="small">
+                    <li>及时更新库存数量</li>
+                    <li>设置库存预警值</li>
+                    <li>缺货产品及时下架</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function() {
+        // 图片预览功能
+        $('#images').change(function() {
+            var previewArea = $('#previewArea');
+            previewArea.empty();
+            
+            var files = this.files;
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    var file = files[i];
+                    if (file.type.match('image.*')) {
+                        var reader = new FileReader();
+                        reader.onload = (function(file) {
+                            return function(e) {
+                                var img = $('<img>').attr({
+                                    'src': e.target.result,
+                                    'class': 'img-thumbnail m-1',
+                                    'style': 'width: 100px; height: 100px; object-fit: cover;'
+                                });
+                                previewArea.append(img);
+                            };
+                        })(file);
+                        reader.readAsDataURL(file);
+                    }
+                }
+            } else {
+                previewArea.html(`
+                    <i class="fas fa-image fa-3x text-muted mb-2"></i>
+                    <p class="text-muted small">选择图片后将显示预览</p>
+                `);
+            }
+        });
+        
+        // 价格计算
+        $('#price, #original_price').on('input', function() {
+            var price = parseFloat($('#price').val()) || 0;
+            var originalPrice = parseFloat($('#original_price').val()) || 0;
+            
+            if (originalPrice > 0 && originalPrice > price) {
+                var discount = ((originalPrice - price) / originalPrice * 100).toFixed(1);
+                $('#discountInfo').remove();
+                $(this).parent().append(`
+                    <div id="discountInfo" class="form-text text-success">
+                        <i class="fas fa-tag me-1"></i>折扣：${discount}%
+                    </div>
+                `);
+            } else {
+                $('#discountInfo').remove();
+            }
+        });
+        
+        // 表单验证
+        $('form').submit(function(e) {
+            var price = parseFloat($('#price').val()) || 0;
+            var stock = parseInt($('#stock').val()) || 0;
+            
+            if (price <= 0) {
+                alert('价格必须大于0');
+                e.preventDefault();
+                return false;
+            }
+            
+            if (stock < 0) {
+                alert('库存不能为负数');
+                e.preventDefault();
+                return false;
+            }
+            
+            return true;
+        });
+    });
+</script>
+{% endblock %}

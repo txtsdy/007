@@ -2,6 +2,21 @@
 let slideIndex = 1;
 let slideInterval;
 
+// 仪表板按钮跳转逻辑
+function filterData(period) {
+    window.location.href = `/admin/dashboard?period=${period}`;
+}
+
+// 页面加载时初始化轮播图
+document.addEventListener('DOMContentLoaded', function() {
+    initSlider();
+    bindCarouselControls();
+    initNavigation();
+    initSmoothScroll();
+    initScrollAnimations();
+    initResponsiveMenu();
+});
+
 // 初始化轮播图
 function initSlider() {
     showSlide(slideIndex);
@@ -10,17 +25,24 @@ function initSlider() {
 
 // 显示指定幻灯片
 function showSlide(n) {
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.carousel-item');
     
     if (n > slides.length) { slideIndex = 1; }
     if (n < 1) { slideIndex = slides.length; }
     
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
+    // 隐藏所有幻灯片
+    slides.forEach(slide => {
+        slide.classList.remove('active');
+        slide.style.opacity = '0';
+        slide.style.zIndex = '1';
+    });
     
-    slides[slideIndex - 1].classList.add('active');
-    dots[slideIndex - 1].classList.add('active');
+    // 显示当前幻灯片
+    if (slides[slideIndex - 1]) {
+        slides[slideIndex - 1].classList.add('active');
+        slides[slideIndex - 1].style.opacity = '1';
+        slides[slideIndex - 1].style.zIndex = '2';
+    }
 }
 
 // 切换幻灯片
@@ -51,6 +73,106 @@ function resetAutoSlide() {
     startAutoSlide();
 }
 
+// 停止自动轮播（鼠标悬停时）
+function stopAutoSlide() {
+    clearInterval(slideInterval);
+}
+
+// 恢复自动轮播（鼠标离开时）
+function resumeAutoSlide() {
+    startAutoSlide();
+}
+
+// 绑定轮播图控制按钮
+function bindCarouselControls() {
+    const prevButton = document.querySelector('.carousel-control-prev');
+    const nextButton = document.querySelector('.carousel-control-next');
+    const carousel = document.querySelector('.carousel');
+    
+    if (prevButton) {
+        prevButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            changeSlide(-1);
+        });
+    }
+    
+    if (nextButton) {
+        nextButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            changeSlide(1);
+        });
+    }
+}
+
+// 绑定后台按钮跳转逻辑
+function bindAdminButtons() {
+    const filterAllButton = document.getElementById('filterAll');
+    const filterUnreadButton = document.getElementById('filterUnread');
+    const filterReadButton = document.getElementById('filterRead');
+    const filterRepliedButton = document.getElementById('filterReplied');
+    const replyFromModalButton = document.getElementById('replyFromModal');
+    const sendReplyButton = document.getElementById('sendReply');
+
+    if (filterAllButton) {
+        filterAllButton.addEventListener('click', function() {
+            window.location.href = '/admin/messages';
+        });
+    }
+
+    if (filterUnreadButton) {
+        filterUnreadButton.addEventListener('click', function() {
+            window.location.href = '/admin/messages?status=unread';
+        });
+    }
+
+    if (filterReadButton) {
+        filterReadButton.addEventListener('click', function() {
+            window.location.href = '/admin/messages?status=read';
+        });
+    }
+
+    if (filterRepliedButton) {
+        filterRepliedButton.addEventListener('click', function() {
+            window.location.href = '/admin/messages?status=replied';
+        });
+    }
+
+    if (replyFromModalButton) {
+        replyFromModalButton.addEventListener('click', function() {
+            document.getElementById('replyModal').style.display = 'block';
+        });
+    }
+
+    if (sendReplyButton) {
+        sendReplyButton.addEventListener('click', function() {
+            alert('回复已发送！');
+            document.getElementById('replyModal').style.display = 'none';
+        });
+    }
+}
+
+// 仪表板按钮跳转逻辑
+function filterData(period) {
+    window.location.href = `/admin/dashboard?period=${period}`;
+}
+
+// 页面加载时初始化
+document.addEventListener('DOMContentLoaded', function() {
+    initSlider();
+    bindCarouselControls();
+    bindAdminButtons();
+    initNavigation();
+    initSmoothScroll();
+    initScrollAnimations();
+    initResponsiveMenu();
+});
+    // 鼠标悬停时暂停自动轮播
+    if (carousel) {
+        carousel.addEventListener('mouseenter', stopAutoSlide);
+        carousel.addEventListener('mouseleave', resumeAutoSlide);
+    }
+}
+
 // 导航菜单交互
 function initNavigation() {
     const navItems = document.querySelectorAll('.nav-menu > li');
@@ -65,12 +187,28 @@ function initNavigation() {
                 dropdown.style.opacity = '1';
                 dropdown.style.visibility = 'visible';
                 dropdown.style.transform = 'translateY(0)';
+                
+                // 显示下拉菜单项（带延迟动画）
+                const dropdownItems = dropdown.querySelectorAll('a');
+                dropdownItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, index * 50);
+                });
             });
             
             item.addEventListener('mouseleave', function() {
                 dropdown.style.opacity = '0';
                 dropdown.style.visibility = 'hidden';
-                dropdown.style.transform = 'translateY(-10px)';
+                dropdown.style.transform = 'translateY(-15px)';
+                
+                // 隐藏下拉菜单项
+                const dropdownItems = dropdown.querySelectorAll('a');
+                dropdownItems.forEach(item => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-10px)';
+                });
             });
         }
     });

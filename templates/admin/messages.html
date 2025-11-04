@@ -1,0 +1,283 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">留言管理</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="filterAll">全部</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="filterUnread">未读</button>
+            <button type="button" class="btn btn-sm btn-outline-success" id="filterRead">已读</button>
+            <button type="button" class="btn btn-sm btn-outline-info" id="filterReplied">已回复</button>
+        </div>
+    </div>
+</div>
+
+<!-- 留言列表 -->
+<div class="card">
+    <div class="card-header">
+        <h6 class="m-0 font-weight-bold text-primary">留言列表</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" id="messagesTable">
+                <thead>
+                    <tr>
+                        <th>留言人</th>
+                        <th>联系方式</th>
+                        <th>主题</th>
+                        <th>内容</th>
+                        <th>IP地址</th>
+                        <th>状态</th>
+                        <th>留言时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="message-row" data-status="{{ message.status }}">
+                        <td>
+                            <strong>{{ message.name }}</strong>
+                            <br><small class="text-muted">{{ message.email }}</small>
+                        </td>
+                        <td>
+                                <i class="fas fa-phone me-1"></i>                           
+                                <span class="text-muted">无</span>
+                        </td>
+                        <td>
+                                <span class="text-muted">无主题</span>
+                        </td>
+                        <td>
+                            <span class="message-preview" data-bs-toggle="tooltip" title="{{ message.content }}">
+                            </span>
+                        </td>
+                        <td>
+                            <small class="text-muted">{{ message.ip_address }}</small>
+                            <br><small class="badge bg-secondary">{{ message.country }}</small>
+                        </td>
+                        <td>
+                                <span class="badge bg-danger">未读</span>
+                                <span class="badge bg-primary">已读</span>
+                                <span class="badge bg-success">已回复</span>
+                        </td>
+                        <td>
+                            <small>{{ message.created_at.strftime('%m-%d %H:%M') }}</small>
+                            <br><small class="text-muted">{{ message.created_at.strftime('%Y') }}</small>
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-outline-primary view-message" 
+                                        data-bs-toggle="modal" data-bs-target="#messageModal" 
+                                        data-message-id="{{ message.id }}" title="查看详情">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-success reply-message" 
+                                        data-bs-toggle="modal" data-bs-target="#replyModal" 
+                                        data-message-id="{{ message.id }}" title="回复">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger delete-message" 
+                                        data-message-id="{{ message.id }}" title="删除" 
+                                        onclick="return confirm('确定删除这条留言吗？')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="8" class="text-center py-4">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">暂无留言</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 统计信息 -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="h4 mb-0">{{ messages|length }}</div>
+                        <div>总留言数</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-envelope fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="h4 mb-0">{{ messages|selectattr('status', 'equalto', 'unread')|list|length }}</div>
+                        <div>未读留言</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-envelope-open fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="h4 mb-0">{{ messages|selectattr('status', 'equalto', 'replied')|list|length }}</div>
+                        <div>已回复留言</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-reply fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="h4 mb-0">{{ (messages|selectattr('status', 'equalto', 'unread')|list|length / messages|length * 100)|round(1) if messages|length > 0 else 0 }}%</div>
+                        <div>未读率</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-chart-pie fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 留言详情模态框 -->
+<div class="modal fade" id="messageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">留言详情</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="messageDetail">
+                <!-- 动态加载留言详情 -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                <button type="button" class="btn btn-primary" id="replyFromModal">回复</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 回复模态框 -->
+<div class="modal fade" id="replyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">回复留言</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="replyForm">
+                    <div class="mb-3">
+                        <label class="form-label">回复内容</label>
+                        <textarea class="form-control" rows="6" placeholder="请输入回复内容" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="sendReply">发送回复</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function() {
+        // 初始化工具提示
+        $('[data-bs-toggle="tooltip"]').tooltip();
+        
+        // 留言筛选
+        $('#filterAll').click(function() {
+            $('.message-row').show();
+            $(this).removeClass('btn-outline-secondary').addClass('btn-secondary');
+            $('#filterUnread, #filterRead, #filterReplied').removeClass('btn-primary btn-success btn-info').addClass('btn-outline-secondary');
+        });
+        
+        $('#filterUnread').click(function() {
+            $('.message-row').hide();
+            $('.message-row[data-status="unread"]').show();
+            $(this).removeClass('btn-outline-primary').addClass('btn-primary');
+            $('#filterAll, #filterRead, #filterReplied').removeClass('btn-secondary btn-success btn-info').addClass('btn-outline-secondary');
+        });
+        
+        $('#filterRead').click(function() {
+            $('.message-row').hide();
+            $('.message-row[data-status="read"]').show();
+            $(this).removeClass('btn-outline-success').addClass('btn-success');
+            $('#filterAll, #filterUnread, #filterReplied').removeClass('btn-secondary btn-primary btn-info').addClass('btn-outline-secondary');
+        });
+        
+        $('#filterReplied').click(function() {
+            $('.message-row').hide();
+            $('.message-row[data-status="replied"]').show();
+            $(this).removeClass('btn-outline-info').addClass('btn-info');
+            $('#filterAll, #filterUnread, #filterRead').removeClass('btn-secondary btn-primary btn-success').addClass('btn-outline-secondary');
+        });
+        
+        // 查看留言详情
+        $('.view-message').click(function() {
+            var messageId = $(this).data('message-id');
+            // 这里应该发送AJAX请求获取留言详情
+            $('#messageDetail').html('<div class="text-center"><i class="fas fa-spinner fa-spin"></i> 加载中...</div>');
+            
+            // 模拟加载
+            setTimeout(function() {
+                $('#messageDetail').html(`
+                    <div class="mb-3">
+                        <strong>留言人：</strong>张三<br>
+                        <strong>邮箱：</strong>zhangsan@example.com<br>
+                        <strong>电话：</strong>13800138000<br>
+                        <strong>IP地址：</strong>192.168.1.1 (中国 北京)
+                    </div>
+                    <div class="mb-3">
+                        <strong>主题：</strong>产品咨询
+                    </div>
+                    <div class="mb-3">
+                        <strong>留言内容：</strong><br>
+                        <div class="border p-3 bg-light rounded">
+                            我对贵公司的山地自行车很感兴趣，请问有现货吗？价格是否可以优惠？
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>留言时间：</strong>2023-10-01 14:30:25
+                    </div>
+                `);
+            }, 500);
+        });
+        
+        // 回复留言
+        $('#sendReply').click(function() {
+            var content = $('#replyForm textarea').val();
+            if (!content) {
+                alert('请输入回复内容');
+                return;
+            }
+            
+            // 这里应该发送AJAX请求回复留言
+            alert('回复已发送！');
+            $('#replyModal').modal('hide');
+            $('#replyForm textarea').val('');
+        });
+    });
+</script>
+{% endblock %}

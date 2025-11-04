@@ -1,0 +1,148 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">{{ title }}</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{{ url_for('admin_blogs') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>返回列表
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">博客内容</h6>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control", placeholder="请输入博客标题") }}
+                        {% if form.title.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in form.title.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.category.label(class="form-label") }}
+                            {{ form.category(class="form-select") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.tags.label(class="form-label") }}
+                            {{ form.tags(class="form-control", placeholder="多个标签用逗号分隔") }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.summary.label(class="form-label") }}
+                        {{ form.summary(class="form-control", rows="3", placeholder="请输入博客摘要（可选）") }}
+                        <div class="form-text">摘要将显示在博客列表页，如果不填写将自动从内容中截取</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                            <div class="text-danger small mt-1">
+                            </div>
+                        <div class="form-text">支持格式：PNG, JPG, JPEG, GIF, WebP，最大16MB</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                            <div class="text-danger small mt-1">
+                            </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>保存博客
+                        </button>
+                        <a href="{{ url_for('admin_blogs') }}" class="btn btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <!-- 发布设置 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">发布设置</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">发布时间</label>
+                    <input type="datetime-local" class="form-control" value="{{ now.strftime('%Y-%m-%dT%H:%M') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">URL别名</label>
+                    <input type="text" class="form-control" placeholder="自定义URL路径">
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="allowComments" checked>
+                    <label class="form-check-label" for="allowComments">允许评论</label>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="featured" checked>
+                    <label class="form-check-label" for="featured">设为精选</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 格式提示 -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold text-primary">格式提示</h6>
+            </div>
+            <div class="card-body">
+                <h6>标题格式</h6>
+                <ul class="small">
+                    <li>使用简洁明了的标题</li>
+                    <li>包含关键词</li>
+                    <li>长度建议在30-60字符之间</li>
+                </ul>
+                
+                <h6>内容格式</h6>
+                <ul class="small">
+                    <li>使用段落分隔内容</li>
+                    <li>适当使用加粗、斜体等格式</li>
+                    <li>插入图片时注意大小和清晰度</li>
+                    <li>使用列表组织相关内容</li>
+                </ul>
+                
+                <h6>SEO建议</h6>
+                <ul class="small">
+                    <li>在内容中自然包含关键词</li>
+                    <li>为图片添加alt描述</li>
+                    <li>使用描述性的URL别名</li>
+                    <li>编写有吸引力的摘要</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 实时字符计数
+    $(document).ready(function() {
+        function updateCharCount() {
+            var title = $('#title').val();
+            var summary = $('#summary').val();
+            var content = $('#content').val();
+            
+            $('#title-count').text(title.length);
+            $('#summary-count').text(summary.length);
+            $('#content-count').text(content.length);
+        }
+        
+        $('#title, #summary, #content').on('input', updateCharCount);
+        updateCharCount();
+    });
+</script>
+{% endblock %}
